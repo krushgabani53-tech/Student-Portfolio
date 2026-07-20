@@ -1,16 +1,43 @@
-# React + Vite
+# React Portfolio App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This project is a React portfolio web application built with Vite and React 18. It extends the Practical 1 portfolio project by adding client-side routing and state management.
 
-Currently, two official plugins are available:
+## Project Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Build Tool:** Vite (using the React JavaScript template)
+- **Routing:** React Router DOM v6
+- **Styling:** Plain CSS with CSS Variables for Dark/Light mode
 
-## React Compiler
+## Installation and Running Locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-## Expanding the Oxlint configuration
+## Routes Configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The application uses `BrowserRouter` and declarative `<Routes>` for navigation:
+
+- `/` → **Home** (`src/pages/Home.jsx`): A welcome page introducing the portfolio.
+- `/projects` → **Projects** (`src/pages/Projects.jsx`): A page showcasing portfolio projects.
+- `/contact` → **Contact** (`src/pages/Contact.jsx`): A contact form page with a live preview feature.
+- `*` → **NotFound** (`src/pages/NotFound.jsx`): A custom 404 fallback page for any undefined routes.
+
+## State Management (`useState`)
+
+This application utilizes React's `useState` hook to manage component-level state:
+
+1. **Theme State (`App.jsx`)**: 
+   - `const [theme, setTheme] = useState('light')`
+   - Toggles between "light" and "dark" modes. It updates the root DOM element's class to apply a global CSS theme.
+2. **Form Input State (`Contact.jsx`)**: 
+   - `const [message, setMessage] = useState('')`
+   - Creates a controlled textarea input. As the user types, the `message` state updates, rendering a live preview of the text and character count below the form.
+3. **UI Visibility State (`Projects.jsx`)**:
+   - `const [showDetails, setShowDetails] = useState(false)`
+   - Toggles an information panel providing more context about the project when the user clicks the "Show Details" button.

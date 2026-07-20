@@ -1,35 +1,36 @@
-import React, { useState } from 'react';
-import Header from './components/Header';
-import NavBar from './components/NavBar';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Footer from './components/Footer';
-import './App.css';
+import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import NavBar from './components/NavBar'
+import Home from './pages/Home'
+import Projects from './pages/Projects'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
+import './App.css'
 
 function App() {
-  const [activeSection, setActiveSection] = useState('About');
+  const [theme, setTheme] = useState('light')
 
-  const mySkills = ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React', 'Node.js', 'Vite'];
+  const toggleTheme = () => {
+    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'))
+  }
+
+  useEffect(() => {
+    document.documentElement.className = theme;
+  }, [theme])
 
   return (
-    <div className="app-container">
-      <NavBar activeSection={activeSection} setActiveSection={setActiveSection} />
-      <Header 
-        name="Krush Gabani" 
-        title="Frontend Developer & UI/UX Enthusiast" 
-        themeColor="linear-gradient(135deg, #4A90E2, #8E44AD)" 
-      />
-      
+    <div className={`app-container ${theme}`}>
+      <NavBar toggleTheme={toggleTheme} theme={theme} />
       <main className="main-content">
-        {activeSection === 'About' && <About />}
-        {activeSection === 'Skills' && <Skills skillList={mySkills} />}
-        {activeSection === 'Projects' && <Projects />}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
-      
-      <Footer contactInfo="Get in touch: 24aiml009@charusat.edu.in" />
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
