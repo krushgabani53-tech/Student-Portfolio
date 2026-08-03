@@ -1,0 +1,62 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+### 1. Get All Tasks (Initially empty)
+GET {{baseUrl}}/tasks
+Accept: application/json
+
+### 2. Create a New Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Node.js",
+  "completed": false
+}
+
+### 3. Create Another Task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Master Express Middlewares",
+  "completed": false
+}
+
+### 4. Create Task with Invalid Content-Type (Should Fail - 400)
+POST {{baseUrl}}/tasks
+Content-Type: text/plain
+
+{
+  "title": "Should fail",
+  "completed": false
+}
+
+### 5. Get Task by ID (ID: 1)
+GET {{baseUrl}}/tasks/1
+Accept: application/json
+
+### 6. Get Task by Invalid ID Format (Should Fail - 400)
+GET {{baseUrl}}/tasks/abc
+Accept: application/json
+
+### 7. Get Non-existent Task (ID: 999, Should Fail - 404)
+GET {{baseUrl}}/tasks/999
+Accept: application/json
+
+### 8. Update Task (ID: 1)
+PUT {{baseUrl}}/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Learn Node.js deeply",
+  "completed": true
+}
+
+### 9. Delete Task (ID: 1)
+DELETE {{baseUrl}}/tasks/1
+Accept: application/json
+
+### 10. Test 404 Route (Undefined Route)
+GET {{baseUrl}}/invalid-route
+Accept: application/json
